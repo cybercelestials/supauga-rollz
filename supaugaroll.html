@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supauga Rollz</title>
+
+<style>
+html, body {
+    font-family: Arial, sans-serif;
+    background-color: #666;
+    margin: 0;
+    padding: 20px;
+}
+
+.header {
+    font-size: 40px;
+    background-color: #000;
+    color: darkred;
+    padding: 10px 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.menu-icon {
+    font-size: 25px;
+    cursor: pointer;
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.menu-list {
+    display: none;
+    margin-top: 20px;
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.item-price {
+    color: #888;
+}
+
+.order-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.customer-info {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+
+.customer-info input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SUPAUGA ROLLZ</h1>
+    <p><i>"Come For The Best Taste"</i></p>
+</div>
+
+<div class="menu-icon" onclick="toggleMenu()">? Menu</div>
+
+<div id="menuList" class="menu-list">
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Chapati</div>
+            <div class="item-price">UGX 1,000</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Chapati',1000)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Egg Rolls</div>
+            <div class="item-price">UGX 2,000</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Egg Rolls',2000)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Beef Rollex</div>
+            <div class="item-price">UGX 5,000</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Beef Rollex',5000)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Chicken Rollex</div>
+            <div class="item-price">UGX 6,000</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Chicken Rollex',6000)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Sausage Rollex</div>
+            <div class="item-price">UGX 4,000</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Sausage Rollex',4000)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Vegetable Rollex</div>
+            <div class="item-price">UGX 4,000</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Vegetable Rollex',4000)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Sausage</div>
+            <div class="item-price">UGX 500</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Sausage',500)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Kikomando (Beans / Cow peas)</div>
+            <div class="item-price">UGX 1,500</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Kikomando',1500)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Milk</div>
+            <div class="item-price">UGX 1,000</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Milk',1000)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Samosa</div>
+            <div class="item-price">UGX 500</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Samosa',500)">Order</button>
+    </div>
+
+    <div class="menu-item">
+        <div>
+            <div class="item-name">Tea</div>
+            <div class="item-price">UGX 500</div>
+        </div>
+        <button class="order-btn" onclick="placeOrder('Tea',500)">Order</button>
+    </div>
+
+    <div class="customer-info">
+        <h3>Customer Details (Required)</h3>
+        <input type="text" id="customerName" placeholder="Your Name" required>
+        <input type="text" id="customerPhone" placeholder="Your Phone Number" required>
+        <input type="email" id="customerEmail" placeholder="Your Email (optional)">
+    </div>
+</div>
+
+<footer style="margin-top:40px; text-align:center; color:white;">
+    <p><b>SupaugaRollz.com</b></p>
+    <p>Located at Salaama Rd, Kulekana</p>
+    <p>Contact: 0791-922-322 | 0752-637-195</p>
+    <p style="font-size:12px;">© 2025 Supauga Rollz</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    var menu = document.getElementById("menuList");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+function placeOrder(itemName, itemPrice) {
+    var name = document.getElementById("customerName").value.trim();
+    var phone = document.getElementById("customerPhone").value.trim();
+    var email = document.getElementById("customerEmail").value.trim();
+
+    if (name === "" || phone === "") {
+        alert("Please enter your Name and Phone Number before ordering.");
+        return;
+    }
+
+    var subject = "New Order: " + itemName;
+    var body = "Order Details:\n\n" +
+               "Item: " + itemName + "\n" +
+               "Price: UGX " + itemPrice + "\n\n" +
+               "Customer Name: " + name + "\n" +
+               "Phone Number: " + phone;
+
+    if (email !== "") {
+        body += "\nEmail: " + email;
+    }
+
+    body += "\n\nThank you for your order!";
+
+    var mailtoLink = "mailto:supaugarollz@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailtoLink;
+}
+</script>
+
+</body>
+</html>
